@@ -1,0 +1,28 @@
+sigla_uf,rotulo_original,total_ies,ies_publicas,ies_privadas,idh,pib_percapita,regiao
+AC,Acre,10,2,8,0.719,22811,Norte
+AL,Alagoas,30,4,26,0.683,20726,Nordeste
+AM,Amazonas,32,3,29,0.737,29773,Norte
+AP,Amapá,15,3,12,0.754,25694,Norte
+BA,Bahia,145,10,135,0.714,21780,Nordeste
+CE,Ceará,102,7,95,0.746,19777,Nordeste
+DF,Distrito Federal,63,5,58,0.85,85791,Centro-Oeste
+ES,Espírito Santo,67,5,62,0.8,42773,Sudeste
+GO,Goiás,128,14,114,0.804,39310,Centro-Oeste
+MA,Maranhão,66,4,62,0.676,16180,Nordeste
+MG,Minas Gerais,303,22,281,0.787,36095,Sudeste
+MS,Mato Grosso do Sul,31,4,27,0.796,44680,Centro-Oeste
+MT,Mato Grosso,74,4,70,0.796,60013,Centro-Oeste
+PA,Pará,76,6,70,0.698,22195,Norte
+PB,Paraíba,46,4,42,0.722,18909,Nordeste
+PE,Pernambuco,118,26,92,0.74,23399,Nordeste
+PI,Piauí,48,4,44,0.715,17128,Nordeste
+PR,Paraná,171,14,157,0.816,51313,Sul
+RJ,Rio de Janeiro,126,29,97,0.796,46756,Sudeste
+RN,Rio Grande do Norte,28,5,23,0.754,22143,Nordeste
+RO,Rondônia,31,2,29,0.769,33099,Norte
+RR,Roraima,9,3,6,0.75,26981,Norte
+RS,Rio Grande do Sul,118,11,107,0.827,55063,Sul
+SC,Santa Catarina,100,9,91,0.838,59091,Sul
+SE,Sergipe,21,2,19,0.742,23714,Nordeste
+SP,São Paulo,580,110,470,0.826,59979,Sudeste
+TO,Tocantins,23,5,18,0.775,27930,Norte

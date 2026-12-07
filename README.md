@@ -1,4 +1,4 @@
-# Ciência de Dados — CP1: Extração e Integração de Fontes (Semana 16)
+# Ciência de Dados — CP1/CP2: Extração, Integração e Banco SQLite (Semanas 16–17)
 
 ## 🎯 Tema e Pergunta-Guia
 
@@ -41,12 +41,19 @@ A pergunta explora se estados mais ricos concentram mais IES em termos absolutos
 cp1_educacao_superior/
 ├── README.md                           ← este arquivo
 ├── dados/
-│   └── brutos/                         ← arquivos originais (não processados)
-│       ├── sinopse_educacao_superior_2024.xlsx   (baixar no INEP — ver link acima)
-│       ├── idh_uf_atlas_brasil.csv
-│       └── pib_percapita_uf_ibge.csv
-└── notebooks/
-    └── 01_extracao_integracao.ipynb    ← notebook do CP1
+│   ├── brutos/                         ← arquivos originais (não processados)
+│   │   ├── sinopse_educacao_superior_2024.xlsx   (baixar no INEP — ver link acima)
+│   │   ├── idh_uf_atlas_brasil.csv
+│   │   └── pib_percapita_uf_ibge.csv
+│   ├── tratados/                       ← tabelas limpas geradas pelo notebook 01 (CSV)
+│   │   ├── uf.csv · ies_uf.csv · idh_uf.csv · pib_uf.csv
+│   │   └── indicadores_uf.csv · dataset_integrado.csv
+│   └── projeto.db                      ← banco SQLite gerado pelo notebook 02
+├── notebooks/
+│   ├── 01_extracao_integracao.ipynb    ← extração, limpeza e junções (CP1 + CP2)
+│   └── 02_etl_sql.ipynb                ← carga no SQLite e consultas (CP2, parcial)
+└── sql/
+    └── consultas.sql                   ← consultas SQL comentadas
 ```
 
 ---
@@ -58,7 +65,12 @@ pip install pandas openpyxl requests lxml
 jupyter notebook notebooks/01_extracao_integracao.ipynb
 ```
 
-Clique em **Kernel → Restart & Run All** para reproduzir o pipeline completo do início ao fim.
+Execute **na ordem**, cada um com **Kernel → Restart & Run All**:
+
+1. `01_extracao_integracao.ipynb` → gera os CSVs em `dados/tratados/`
+2. `02_etl_sql.ipynb` → cria `dados/projeto.db` e roda as consultas de `sql/consultas.sql`
+
+O `sqlite3` já vem com o Python; não precisa instalar nada além do comando acima.
 
 ---
 
@@ -72,3 +84,13 @@ Clique em **Kernel → Restart & Run All** para reproduzir o pipeline completo d
 - [x] Contagem de linhas antes/depois e explicação dos sem-correspondência
 - [x] Notebook roda sem erro (Kernel → Restart & Run All)
 - [ ] Todo integrante com ao menos 1 commit ← **cada colega deve commitar algo após clonar**
+
+## ✅ Checklist CP2
+
+- [x] Notebook 01 com junções `inner` × `left`, `concat` e `join`, todas validadas e explicadas (seção 7)
+- [x] Dados tratados salvos em `dados/tratados/` (seção 8 do notebook 01)
+- [x] Notebook 02: carga no SQLite com `sqlite3` + `df.to_sql`, tabelas com nomes, tipos, PK e FK definidos
+- [x] 7 consultas SQL comentadas, incluindo JOIN de 3 tabelas (Q3) e qualidade de dados: nulos (Q5), duplicidades (Q6) e chaves sem par (Q7)
+- [x] `sql/consultas.sql` com todas as consultas
+- [x] `dados/projeto.db` versionado (poucos KB, abaixo do limite de 100 MB)
+- [x] Os dois notebooks rodam do início ao fim sem erro

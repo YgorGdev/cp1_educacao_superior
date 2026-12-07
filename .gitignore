@@ -16,3 +16,7 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Demais arquivos do zip do INEP (não usados no projeto)
+dados/brutos/*.ods
+dados/brutos/MD5_*.txt

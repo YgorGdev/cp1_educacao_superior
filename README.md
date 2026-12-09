@@ -12,7 +12,7 @@
 ## 🎬 Vídeo do Pitch (5–7 minutos)
 
 * **Link público (Google Drive — acesso para qualquer pessoa com o link):**  
-  👉 **[Assistir ao Vídeo do Pitch — Grupo 2](https://drive.google.com/file/d/1bWlRai9v8dR-AJVS40uqKaAnXh2q_VvO/view?usp=drivesdk)**
+  👉 **[Assistir ao Vídeo do Pitch — Grupo 2](https://drive.google.com/file/d/12wsxI-3tnzHH_P7F3QI5bKtXWprksO6R/view?usp=drivesdk)**
 * **Slides utilizados no pitch:** [docs/pitch_slides.pdf](docs/pitch_slides.pdf) (26 slides em 16:9)
 * **Resumo executivo (1 página A4):** [docs/resumo_executivo.pdf](docs/resumo_executivo.pdf)
 

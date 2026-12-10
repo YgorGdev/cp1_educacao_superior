@@ -1,4 +1,4 @@
-# Arquivos pesados do INEP (> 100 MB — baixar no link do README)
+# Arquivos pesados do INEP > 100 MB — baixar no link do README
 dados/brutos/*.xlsx
 dados/brutos/*.zip
 
@@ -17,6 +17,6 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Demais arquivos do zip do INEP (não usados no projeto)
+# Demais arquivos do zip do INEP não usados no projeto
 dados/brutos/*.ods
 dados/brutos/MD5_*.txt

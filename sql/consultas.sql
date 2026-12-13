@@ -1,5 +1,5 @@
 -- =====================================================================
--- CP2 - Consultas SQL sobre o banco dados/projeto.db (SQLite)
+-- CP2/CP3 - Consultas SQL sobre o banco dados/projeto.db (SQLite)
 -- Tema: Educação Superior no Brasil - Censo 2024
 --
 -- Tabelas:
@@ -8,6 +8,8 @@
 --   idh_uf         (sigla_uf PK/FK, idh, ano_referencia)     fonte: PNUD/IPEA
 --   pib_uf         (sigla_uf PK/FK, pib_percapita, ano_ref.) fonte: IBGE
 --   indicadores_uf (sigla_uf, indicador, valor, fonte, ano)  formato longo
+--   vw_painel_uf   (VIEW final, 1 linha por UF)  definida em sql/view_painel_uf.sql;
+--                  a Q8 depende dela (o notebook 02 cria a VIEW antes de rodar a Q8)
 --
 -- Cada consulta começa com um marcador "-- [Qn]". O notebook
 -- 02_etl_sql.ipynb lê este arquivo e executa as consultas pelo marcador.
@@ -118,3 +120,19 @@ LEFT JOIN ies_uf AS i ON i.sigla_uf = u.sigla_uf
 LEFT JOIN idh_uf AS h ON h.sigla_uf = u.sigla_uf
 LEFT JOIN pib_uf AS p ON p.sigla_uf = u.sigla_uf
 WHERE i.sigla_uf IS NULL OR h.sigla_uf IS NULL OR p.sigla_uf IS NULL;
+
+
+-- [Q8] Posição de cada UF no ranking de IDH x no ranking de IES (VIEW + função de janela)
+-- Pergunta: quais UFs ocupam posições muito diferentes nos dois rankings?
+-- Usa a VIEW vw_painel_uf e RANK() OVER. diferenca_posicao = rank_idh - rank_ies:
+-- positivo = a UF tem mais IES do que o IDH sugeriria; negativo = menos.
+SELECT
+    sigla_uf,
+    regiao,
+    idh,
+    total_ies,
+    RANK() OVER (ORDER BY idh DESC)       AS rank_idh,
+    RANK() OVER (ORDER BY total_ies DESC) AS rank_ies,
+    RANK() OVER (ORDER BY idh DESC) - RANK() OVER (ORDER BY total_ies DESC) AS diferenca_posicao
+FROM vw_painel_uf
+ORDER BY ABS(diferenca_posicao) DESC, sigla_uf;

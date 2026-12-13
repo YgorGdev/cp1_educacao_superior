@@ -50,7 +50,7 @@ enquanto o Norte tem **196 IES em 7 UFs**, média de **28,0**. A média por esta
 
 **Hipótese:** há correlação forte e positiva entre IDH e total de IES.
 
-**Status: PARCIALMENTE CONFIRMADA.** A direção se confirma, a intensidade não. A correlação de
+**Status: REFUTADA (na intensidade).** A direção positiva se confirma, mas "forte" (|r| ≥ 0,6) não. A correlação de
 Pearson entre IDH e total de IES é **r = 0,383** (Spearman: 0,359) — positiva, porém **moderada**.
 Agrupando por faixa, as **13 UFs com IDH acima da média nacional (0,764)** têm em média **139,6 IES**
 contra **53,3** das **14 UFs abaixo da média** — uma razão de 2,6×. Ou seja: o grupo de cima tem
@@ -60,8 +60,8 @@ mais instituições, mas a relação é fraca demais para prever a oferta de um 
 
 **Hipótese:** o poder explicativo do PIB per capita é maior que o do IDH.
 
-**Status: REFUTADA.** A correlação do PIB per capita com o total de IES é **r = 0,363**, ligeiramente
-**menor** que a do IDH (0,383). Além disso, IDH e PIB per capita são altamente correlacionados entre
+**Status: INCONCLUSIVA.** A correlação do PIB per capita com o total de IES é **r = 0,363**, ligeiramente
+**menor** que a do IDH (0,383), mas a diferença de 0,02 é pequena demais para ser distinguida com 27 UFs. Além disso, IDH e PIB per capita são altamente correlacionados entre
 si (**r = 0,891**), de modo que não constituem explicações independentes. O caso do Distrito Federal
 ilustra o limite dos dois indicadores: maior IDH (0,850) e maior PIB per capita (R$ 85.791) do país,
 e ainda assim apenas 63 IES — menos da metade das 145 da Bahia, cujo IDH é 0,714.
@@ -75,8 +75,8 @@ e ainda assim apenas 63 IES — menos da metade das 145 da Bahia, cujo IDH é 0,
 | P1 | Oferta concentrada em poucas UFs | Confirmada |
 | P2 | Predominância da rede privada | Confirmada |
 | P3 | Sudeste concentra desproporcionalmente | Confirmada |
-| P4 | Correlação forte entre IDH e oferta | Parcialmente confirmada |
-| P5 | PIB per capita explica melhor que IDH | Refutada |
+| P4 | Correlação forte entre IDH e oferta | Refutada (na intensidade) |
+| P5 | PIB per capita explica melhor que IDH | Inconclusiva |
 
 **Limitação central:** as três hipóteses confirmadas tratam de distribuição, e as duas que tratam de
 causa ficaram sem sustentação forte. A explicação mais provável é que o número absoluto de IES segue

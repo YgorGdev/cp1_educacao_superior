@@ -12,7 +12,7 @@
 
 ## 1. Diagrama do Fluxo do Pipeline
 
-![Diagrama do Fluxo do Pipeline](figuras/diagrama_pipeline.png)
+![Diagrama do Fluxo do Pipeline](../figuras/diagrama_pipeline.png)
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
     end
 
     subgraph NB2["4. Notebook 02 — ETL & Auditoria SQL"]
-        DB["dados/projeto.db (SQLite · 48 KB)<br/>5 tabelas · PK · FK · CHECK<br/>sql/consultas.sql (Q1–Q7)"]
+        DB["dados/projeto.db (SQLite · 48 KB)<br/>5 tabelas · PK · FK · CHECK<br/>sql/consultas.sql (Q1–Q8)<br/>VIEW vw_painel_uf"]
     end
 
     subgraph NB3["5. Notebook 03 — EDA & Entregáveis"]
@@ -94,6 +94,17 @@ O banco SQLite `dados/projeto.db` (`48 KB`) é recriado integralmente pelo noteb
 | `valor` | `REAL` | `float64` | `NOT NULL` | Valor numérico do indicador na respectiva unidade | `0.826`, `59979.0` |
 | `fonte` | `TEXT` | `string` | `NOT NULL` | Publicador oficial do indicador | `PNUD/IPEA - Atlas Brasil` |
 | `ano_referencia` | `INTEGER` | `Int64` | `NOT NULL` | Ano de referência do dado | `2021`, `2022` |
+
+### 2.6 VIEW `vw_painel_uf` (27 linhas · definida em `sql/view_painel_uf.sql`)
+Junta `uf`, `ies_uf`, `idh_uf` e `pib_uf` por `sigla_uf`. É a tabela de entrada do notebook 03 (EDA) e da consulta Q8.
+| Coluna | Origem | Descrição |
+|:---|:---|:---|
+| `sigla_uf`, `nome_uf`, `regiao`, `codigo_ibge` | `uf` | Identificação da UF |
+| `total_ies`, `ies_publicas`, `ies_privadas` | `ies_uf` | Oferta de IES (INEP 2024) |
+| `pct_privadas` | derivada | `100 * ies_privadas / total_ies`, 2 casas decimais |
+| `idh` | `idh_uf` | IDH estadual (PNUD/IPEA 2021) |
+| `pib_percapita` | `pib_uf` | PIB per capita em R$ (IBGE 2022) |
+| `faixa_idh` | derivada | `acima da média` ou `abaixo da média`, em relação à média simples das 27 UFs |
 
 ---
 

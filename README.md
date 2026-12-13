@@ -34,7 +34,7 @@
 
 > Das **2.561 IES** brasileiras em 2024, **87,6% (2.244)** são privadas e **34,5%** concentram-se apenas em **SP (580)** e **MG (303)**. As **13 UFs com IDH acima da média (0,764)** possuem em média **139,6 IES** e PIB per capita de **R$ 49.376**, frente a **53,3 IES** e **R$ 22.229** nas **14 UFs abaixo da média** (**2,6×** mais instituições). Contudo, a correlação com o total absoluto é moderada (**r = 0,383** com IDH; **r = 0,363** com PIB) porque o volume absoluto segue fortemente a população estadual (ex.: **DF** tem maior IDH `0,850` e maior PIB `R$ 85.791` com **63 IES**, enquanto **BA** tem IDH `0,714` e **145 IES**).
 
-![Painel Executivo Final](docs/figuras/painel_final.png)
+![Painel Executivo Final](figuras/painel_final.png)
 
 ---
 
@@ -52,7 +52,7 @@
 
 ## 🔄 Arquitetura do Pipeline e Dicionário de Dados
 
-![Diagrama do Fluxo do Pipeline](docs/figuras/diagrama_pipeline.png)
+![Diagrama do Fluxo do Pipeline](figuras/diagrama_pipeline.png)
 
 Consulte a documentação completa de tabelas, tipos, chaves, regras `CHECK` e achados de qualidade (como a correção do erro oficial do INEP que rotulava o total do Acre como *"Total Rondônia"*) em **[docs/dicionario_dados.md](docs/dicionario_dados.md)**.
 
@@ -72,19 +72,21 @@ cp1_educacao_superior/
 │   └── projeto.db                               ← banco SQLite (48 KB, 5 tabelas, PK/FK/CHECK)
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb             ← extração, limpeza, correção INEP e junções
-│   ├── 02_etl_sql.ipynb                         ← criação do projeto.db, carga to_sql e consultas Q1–Q7
-│   └── 03_eda_visualizacao.ipynb                ← EDA, 8 gráficos (6 tipos), Antes/Depois e painel final
+│   ├── 02_etl_sql.ipynb                         ← criação do projeto.db, carga to_sql, consultas Q1–Q8, VIEW final e conferência com Pandas
+│   └── 03_eda_visualizacao.ipynb                ← perguntas e hipóteses, EDA, 8 gráficos (6 tipos), Antes/Depois e painel final
 ├── sql/
-│   └── consultas.sql                            ← 7 consultas SQL comentadas (Q1–Q7)
+│   ├── consultas.sql                            ← 8 consultas SQL comentadas (Q1–Q8)
+│   └── view_painel_uf.sql                       ← VIEW final vw_painel_uf (entrada da EDA e da Q8)
+├── figuras/                                     ← PNGs gerados pelo notebook 03 + diagrama do pipeline
+│   ├── g1_ranking_ufs.png ... g8_distribuicao_ies.png
+│   ├── antes_depois.png
+│   ├── painel_final.png
+│   └── diagrama_pipeline.png
 └── docs/
     ├── dicionario_dados.md                      ← dicionário completo de dados + diagrama Mermaid
+    ├── perguntas_hipoteses.md                   ← 5 perguntas, hipóteses, status, público-alvo e Big Idea
     ├── resumo_executivo.pdf                     ← resumo executivo (1 página A4)
-    ├── pitch_slides.pdf                         ← slides do pitch (26 slides 16:9)
-    └── figuras/                                 ← figuras geradas pelo notebook 03 + diagrama do pipeline
-        ├── g1_ranking_ufs.png ... g8_distribuicao_ies.png
-        ├── antes_depois.png
-        ├── painel_final.png
-        └── diagrama_pipeline.png
+    └── pitch_slides.pdf                         ← slides do pitch (26 slides 16:9)
 ```
 
 ---
@@ -98,17 +100,17 @@ pip install pandas openpyxl requests lxml seaborn matplotlib nbformat nbclient i
 
 ### 2. Executar os notebooks na ordem (`Kernel → Restart & Run All`)
 1. `notebooks/01_extracao_integracao.ipynb` → baixa/lê as fontes, corrige os dados e gera os 6 CSVs em `dados/tratados/`.
-2. `notebooks/02_etl_sql.ipynb` → cria e popula `dados/projeto.db` e executa as 7 consultas de `sql/consultas.sql`.
-3. `notebooks/03_eda_visualizacao.ipynb` → lê `dados/projeto.db`, executa a EDA e gera os 8 gráficos, o exercício *Antes e Depois* e o `painel_final.png` em `docs/figuras/`.
+2. `notebooks/02_etl_sql.ipynb` → cria e popula `dados/projeto.db`, executa as 8 consultas de `sql/consultas.sql`, cria a VIEW `vw_painel_uf` e confere resultados com Pandas.
+3. `notebooks/03_eda_visualizacao.ipynb` → lê a VIEW `vw_painel_uf` do `dados/projeto.db`, executa a EDA e gera os 8 gráficos, o exercício *Antes e Depois* e o `painel_final.png` em `figuras/`.
 
 ---
 
 ## ✅ Checklist da Entrega
 
 - [x] Notebooks concluídos: `01_extracao_integracao.ipynb`, `02_etl_sql.ipynb` e `03_eda_visualizacao.ipynb` (8 gráficos de 6 tipos, Antes e Depois e Painel Final).
-- [x] `sql/consultas.sql` com todas as 7 consultas analíticas e de auditoria.
+- [x] `sql/consultas.sql` com todas as 8 consultas analíticas e de auditoria, e `sql/view_painel_uf.sql` com a VIEW final.
 - [x] `dados/projeto.db` versionado e reproduzível pelo notebook `02_etl_sql.ipynb`.
-- [x] `docs/dicionario_dados.md` e diagrama do fluxo do pipeline (`docs/figuras/diagrama_pipeline.png` + Mermaid).
+- [x] `docs/dicionario_dados.md` e diagrama do fluxo do pipeline (`figuras/diagrama_pipeline.png` + Mermaid).
 - [x] `docs/resumo_executivo.pdf` (1 página A4 com Big Idea, 3 gráficos, recomendações e limitações).
 - [x] `docs/pitch_slides.pdf` (26 slides em 16:9).
 - [x] Link público do vídeo do pitch no Google Drive incluído neste `README.md`.
